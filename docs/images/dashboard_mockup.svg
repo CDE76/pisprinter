@@ -72,40 +72,40 @@
     <!-- Switch Name Item -->
     <rect x="14" y="38" width="320" height="38" rx="8" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.8"/>
     <text x="22" y="50" font-family="sans-serif" font-size="8" fill="#94a3b8">NOM D'HÔTE DU SWITCH</text>
-    <text x="22" y="68" font-family="sans-serif" font-weight="700" font-size="14" fill="#38bdf8">CDE-A-ACC-INFO-1</text>
+    <text x="22" y="68" font-family="sans-serif" font-weight="700" font-size="14" fill="#38bdf8">SW-ACC-ETAGE1</text>
 
     <!-- Port ID -->
     <rect x="14" y="80" width="154" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="22" y="92" font-family="sans-serif" font-size="8" fill="#94a3b8">NUMÉRO DE PORT</text>
-    <text x="22" y="110" font-family="sans-serif" font-weight="700" font-size="13" fill="#f59e0b">1/1/9</text>
+    <text x="22" y="110" font-family="sans-serif" font-weight="700" font-size="13" fill="#f59e0b">Gi1/0/24</text>
 
     <!-- Port Description -->
     <rect x="178" y="80" width="156" height="38" rx="8" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="186" y="92" font-family="sans-serif" font-size="8" fill="#94a3b8">DESCRIPTION DU PORT</text>
-    <text x="186" y="110" font-family="sans-serif" font-weight="600" font-size="11" fill="#f8fafc">** VLAN A MIGRER **</text>
+    <text x="186" y="110" font-family="sans-serif" font-weight="600" font-size="11" fill="#f8fafc">Prise-Bureau-102</text>
 
     <!-- Data VLAN -->
     <rect x="14" y="122" width="154" height="40" rx="8" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="22" y="134" font-family="sans-serif" font-size="8" fill="#94a3b8">VLAN DATA</text>
     <rect x="22" y="140" width="138" height="18" rx="4" fill="#22c55e" fill-opacity="0.15" stroke="#22c55e" stroke-width="0.5"/>
-    <text x="30" y="153" font-family="sans-serif" font-weight="700" font-size="10" fill="#22c55e">1 (DEFAULT_VLAN_1)</text>
+    <text x="30" y="153" font-family="sans-serif" font-weight="700" font-size="10" fill="#22c55e">10 (VLAN_DATA)</text>
 
     <!-- Voice VLAN -->
     <rect x="178" y="122" width="156" height="40" rx="8" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="186" y="134" font-family="sans-serif" font-size="8" fill="#94a3b8">VLAN VOCAL (VOICE)</text>
     <rect x="186" y="140" width="90" height="18" rx="4" fill="#a855f7" fill-opacity="0.15" stroke="#a855f7" stroke-width="0.5"/>
-    <text x="194" y="153" font-family="sans-serif" font-weight="700" font-size="10" fill="#c084fc">8 (ToIP8)</text>
+    <text x="194" y="153" font-family="sans-serif" font-weight="700" font-size="10" fill="#c084fc">20 (VOIP)</text>
 
     <!-- Tagged VLANs -->
     <rect x="14" y="166" width="320" height="30" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="22" y="184" font-family="sans-serif" font-size="8" fill="#94a3b8">VLAN(S) TAGGUÉ(S) :</text>
-    <rect x="120" y="172" width="100" height="18" rx="4" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="0.5"/>
-    <text x="130" y="185" font-family="sans-serif" font-weight="700" font-size="10" fill="#38bdf8">VLAN 8 (ToIP8)</text>
+    <rect x="120" y="172" width="170" height="18" rx="4" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="0.5"/>
+    <text x="128" y="185" font-family="sans-serif" font-weight="700" font-size="10" fill="#38bdf8">VLAN 20 (VOIP), VLAN 30</text>
 
     <!-- Model & PoE -->
     <rect x="14" y="200" width="320" height="24" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="22" y="215" font-family="sans-serif" font-size="8" fill="#94a3b8">MODÈLE :</text>
-    <text x="70" y="215" font-family="sans-serif" font-size="9" fill="#cbd5e1">HPE ANW JL679A PL.10.17.1021</text>
+    <text x="70" y="215" font-family="sans-serif" font-size="9" fill="#cbd5e1">Cisco Catalyst 2960X PoE+</text>
 
     <rect x="14" y="228" width="320" height="24" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="22" y="243" font-family="sans-serif" font-size="8" fill="#94a3b8">POE :</text>
@@ -123,37 +123,37 @@
     <!-- Assigned IP Address (Highlight) -->
     <rect x="14" y="40" width="320" height="42" rx="8" fill="#38bdf8" fill-opacity="0.08" stroke="#38bdf8" stroke-width="0.8"/>
     <text x="22" y="53" font-family="sans-serif" font-size="8" fill="#94a3b8">ADRESSE IP ATTRIBUÉE</text>
-    <text x="22" y="73" font-family="sans-serif" font-weight="700" font-size="16" fill="#38bdf8">192.1.2.173</text>
+    <text x="22" y="73" font-family="sans-serif" font-weight="700" font-size="16" fill="#38bdf8">192.168.1.105</text>
 
     <!-- Subnet Mask -->
     <rect x="14" y="86" width="154" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="22" y="98" font-family="sans-serif" font-size="8" fill="#94a3b8">MASQUE DE SOUS-RÉSEAU</text>
-    <text x="22" y="114" font-family="sans-serif" font-weight="600" font-size="11" fill="#f8fafc">255.255.0.0</text>
+    <text x="22" y="114" font-family="sans-serif" font-weight="600" font-size="11" fill="#f8fafc">255.255.255.0</text>
 
     <!-- DHCP Server ID -->
     <rect x="178" y="86" width="156" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="186" y="98" font-family="sans-serif" font-size="8" fill="#94a3b8">SERVEUR DHCP (ID)</text>
-    <text x="186" y="114" font-family="sans-serif" font-weight="700" font-size="11" fill="#f59e0b">192.1.1.224</text>
+    <text x="186" y="114" font-family="sans-serif" font-weight="700" font-size="11" fill="#f59e0b">192.168.1.1</text>
 
     <!-- Lease Time -->
     <rect x="14" y="126" width="154" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="22" y="138" font-family="sans-serif" font-size="8" fill="#94a3b8">DURÉE DU BAIL (LEASE)</text>
-    <text x="22" y="154" font-family="sans-serif" font-weight="600" font-size="10" fill="#f8fafc">5 jours (432 000 s)</text>
+    <text x="22" y="154" font-family="sans-serif" font-weight="600" font-size="10" fill="#f8fafc">24 heures (86 400 s)</text>
 
     <!-- Gateway -->
     <rect x="178" y="126" width="156" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="186" y="138" font-family="sans-serif" font-size="8" fill="#94a3b8">PASSERELLE (GW)</text>
-    <text x="186" y="154" font-family="sans-serif" font-weight="700" font-size="10" fill="#22c55e">192.1.1.250 (OK)</text>
+    <text x="186" y="154" font-family="sans-serif" font-weight="700" font-size="10" fill="#22c55e">192.168.1.254 (OK)</text>
 
     <!-- DNS Servers -->
     <rect x="14" y="166" width="320" height="36" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="22" y="178" font-family="sans-serif" font-size="8" fill="#94a3b8">SERVEURS DNS</text>
-    <text x="22" y="194" font-family="sans-serif" font-weight="600" font-size="10" fill="#f8fafc">192.1.1.235, 192.1.1.194, 192.1.1.224</text>
+    <text x="22" y="194" font-family="sans-serif" font-weight="600" font-size="10" fill="#f8fafc">192.168.1.1, 8.8.8.8</text>
 
     <!-- Domain -->
     <rect x="14" y="206" width="320" height="32" rx="6" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
     <text x="22" y="218" font-family="sans-serif" font-size="8" fill="#94a3b8">NOM DE DOMAINE / SUFFIXE DNS</text>
-    <text x="22" y="231" font-family="sans-serif" font-size="10" fill="#cbd5e1">clinique-essarts.com</text>
+    <text x="22" y="231" font-family="sans-serif" font-size="10" fill="#cbd5e1">lan.local</text>
   </g>
 
   <!-- Cable Health Card -->
@@ -175,7 +175,7 @@
   <g transform="translate(36, 774)">
     <rect x="0" y="0" width="348" height="54" rx="10" fill="#1e293b" stroke="#334155"/>
     <text x="14" y="18" font-family="sans-serif" font-size="8" fill="#94a3b8">INTERFACE ETH0 / MAC :</text>
-    <text x="136" y="18" font-family="monospace" font-size="9" fill="#f8fafc">B8:27:EB:2A:77:34</text>
+    <text x="136" y="18" font-family="monospace" font-size="9" fill="#f8fafc">B8:27:EB:00:11:22</text>
     <text x="14" y="38" font-family="sans-serif" font-size="8" fill="#94a3b8">TEST ACCÈS INTERNET :</text>
     <text x="136" y="38" font-family="sans-serif" font-weight="700" font-size="9" fill="#22c55e">Ping 8.8.8.8 Réussi (En ligne)</text>
   </g>

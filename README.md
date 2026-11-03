@@ -25,7 +25,7 @@ Il inspecte automatiquement le port Ethernet branché, écoute les trames **LLDP
 | :--- | :--- |
 | **🏢 Découverte Switch** | Écoute passive **LLDP** (IEEE 802.1AB), **LLDP-MED** et **CDP** (Cisco Discovery Protocol). |
 | **🏷️ Nom & Modèle** | Nom d'hôte du switch (`SysName` / `Device ID`), modèle matériel et version de firmware. |
-| **🔌 Numéro de Port** | Identification précise du port (ex: `1/1/9`, `Gi1/0/24`) et description du port. |
+| **🔌 Numéro de Port** | Identification précise du port (ex: `Gi1/0/24`, `Port 12`) et description du port. |
 | **🏷️ VLAN Data** | Détection automatique du VLAN natif / accès (802.1Q PVID). |
 | **📞 VLAN Vocal** | Identification du VLAN Voix / ToIP (via politiques LLDP-MED Voice ou TLV Cisco VoIP). |
 | **🏷️ VLANs Taggués (Trunk)** | **Détection des VLANs taggués :** extrait tous les VLANs taggués annoncés en 802.1Q par le switch, combiné avec un renifleur passif de trames 802.1Q en temps réel. |
@@ -97,7 +97,7 @@ D:\Rasberry/
 ### Option A : Déploiement Automatique à Distance (Recommandé)
 
 Si votre Raspberry Pi 3B est connecté au réseau avec SSH activé :
-1. Modifiez l'adresse IP dans [`deploy.py`](file:///d:/Rasberry/deploy.py) si nécessaire (par défaut `192.1.2.173`).
+1. Modifiez l'adresse IP dans [`deploy.py`](file:///d:/Rasberry/deploy.py) si nécessaire (par défaut `192.168.1.50`).
 2. Lancez le déploiement depuis PowerShell :
    ```powershell
    python deploy.py

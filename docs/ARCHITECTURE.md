@@ -61,16 +61,16 @@ L'option `details` est essentielle : sans elle, `lldpcli` omet les politiques LL
 
 ### Mapping des données extraites :
 
-| Champ souhaité | Source dans le JSON de `lldpcli` | Exemple réel (HPE Aruba CX) |
+| Champ souhaité | Source dans le JSON de `lldpcli` | Exemple (Switch Entreprise) |
 | :--- | :--- | :--- |
-| **Nom d'hôte Switch** | `chassis.<hostname>.name` ou clé du dictionnaire `chassis` | `CDE-A-ACC-INFO-1` |
-| **IP Switch** | `chassis.<hostname>.mgmt-ip` | `10.x.x.x` (si diffusée) |
-| **Numéro de Port** | `port.id.value` | `1/1/9` |
-| **Description Port** | `port.descr` | `** VLAN A MIGRER **` |
-| **VLAN Data** | `vlan[].vlan-id` où `pvid == true` | `1 (DEFAULT_VLAN_1)` |
-| **VLAN Vocal** | `lldp-med.policy` (type `voice`) OU `vlan[].value` contenant `ToIP/VoIP/Voice` | `8 (ToIP8)` |
-| **VLANs Taggués** | `vlan[].vlan-id` où `pvid == false` (Annonces 802.1Q) + Sniffer passif de trames `0x8100` sur `eth0` | `["VLAN 8 (ToIP8)"]` |
-| **Modèle / OS** | `chassis.<hostname>.descr` | `HPE ANW JL679A PL.10.17.1021` |
+| **Nom d'hôte Switch** | `chassis.<hostname>.name` ou clé du dictionnaire `chassis` | `SW-ACC-ETAGE1` |
+| **IP Switch** | `chassis.<hostname>.mgmt-ip` | `192.168.1.254` (si diffusée) |
+| **Numéro de Port** | `port.id.value` | `Gi1/0/24` |
+| **Description Port** | `port.descr` | `Prise-Bureau-102` |
+| **VLAN Data** | `vlan[].vlan-id` où `pvid == true` | `10 (VLAN_DATA)` |
+| **VLAN Vocal** | `lldp-med.policy` (type `voice`) OU `vlan[].value` contenant `ToIP/VoIP/Voice` | `20 (VOIP)` |
+| **VLANs Taggués** | `vlan[].vlan-id` où `pvid == false` (Annonces 802.1Q) + Sniffer passif de trames `0x8100` sur `eth0` | `["VLAN 20 (VOIP)", "VLAN 30 (GUEST)"]` |
+| **Modèle / OS** | `chassis.<hostname>.descr` | `Cisco Catalyst 2960X PoE+` |
 | **Alimentation PoE** | `port.power.device-type` et `port.power.class` | `PSE (class 0)` |
 
 ---
@@ -127,13 +127,14 @@ Retourne l'état complet du testeur en temps réel (interrogé toutes les 3 seco
 {
   "discovery": {
     "detected": true,
-    "switch_name": "CDE-A-ACC-INFO-1",
-    "switch_descr": "HPE ANW JL679A PL.10.17.1021",
-    "switch_ip": null,
-    "port_id": "1/1/9",
-    "port_descr": "** VLAN A MIGRER **",
-    "vlan_data": "1 (DEFAULT_VLAN_1)",
-    "vlan_voice": "8 (ToIP8)",
+    "switch_name": "SW-ACC-ETAGE1",
+    "switch_descr": "Cisco Catalyst 2960X PoE+",
+    "switch_ip": "192.168.1.254",
+    "port_id": "Gi1/0/24",
+    "port_descr": "Prise-Bureau-102",
+    "vlan_data": "10 (VLAN_DATA)",
+    "vlan_voice": "20 (VOIP)",
+    "vlan_tagged": ["VLAN 20 (VOIP)", "VLAN 30 (GUEST)"],
     "poe": "PSE (class 0)",
     "protocol": "LLDP"
   },
@@ -150,13 +151,16 @@ Retourne l'état complet du testeur en temps réel (interrogé toutes les 3 seco
     "connected": true,
     "duplex": "Full",
     "speed_mbps": 100,
-    "mac": "B8:27:EB:2A:77:34"
+    "mac": "B8:27:EB:00:11:22"
   },
   "ip_config": {
-    "ip": "192.1.2.173",
-    "netmask": "255.255.0.0",
-    "gateway": "192.1.1.250",
-    "dns": ["192.1.1.235", "192.1.1.194"]
+    "ip": "192.168.1.105",
+    "netmask": "255.255.255.0",
+    "gateway": "192.168.1.254",
+    "dhcp_server": "192.168.1.1",
+    "lease_time": "86400",
+    "domain": "lan.local",
+    "dns": ["192.168.1.1", "8.8.8.8"]
   },
   "reachability": {
     "gateway_ping": true,
