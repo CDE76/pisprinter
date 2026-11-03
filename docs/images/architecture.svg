@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480">
+  <defs>
+    <linearGradient id="bg_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="box_pi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="card_shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#bg_dark)"/>
+
+  <!-- Title -->
+  <text x="460" y="38" font-family="-apple-system, system-ui, sans-serif" font-weight="800" font-size="22" fill="#f8fafc" text-anchor="middle">Architecture Système &amp; Flux de Données - PiSprinter</text>
+  <text x="460" y="60" font-family="sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Raspberry Pi 3 Model B v1.2 — Clone Autonome de LinkSprinter</text>
+
+  <!-- 1. Network Switch Box -->
+  <g transform="translate(30, 110)" filter="url(#card_shadow)">
+    <rect x="0" y="0" width="180" height="260" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+    <text x="90" y="32" font-family="sans-serif" font-weight="700" font-size="15" fill="#60a5fa" text-anchor="middle">🏢 Switch Réseau</text>
+    <text x="90" y="50" font-family="sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">(Cisco, HPE, Aruba, etc.)</text>
+    <line x1="16" y1="64" x2="164" y2="64" stroke="#334155"/>
+
+    <!-- Switch port indicator -->
+    <rect x="20" y="78" width="140" height="42" rx="8" fill="#0f172a" stroke="#334155"/>
+    <circle cx="36" cy="99" r="6" fill="#22c55e"/>
+    <text x="50" y="96" font-family="sans-serif" font-weight="600" font-size="11" fill="#f8fafc">Port 1/1/x (PoE)</text>
+    <text x="50" y="110" font-family="sans-serif" font-size="9" fill="#94a3b8">Mode Access / Trunk</text>
+
+    <!-- Broadcast frames -->
+    <rect x="20" y="132" width="140" height="110" rx="8" fill="#0f172a" stroke="#334155"/>
+    <text x="90" y="152" font-family="sans-serif" font-weight="700" font-size="10" fill="#f59e0b" text-anchor="middle">Annonces périodiques</text>
+    <text x="30" y="174" font-family="sans-serif" font-size="10" fill="#cbd5e1">• LLDP / LLDP-MED</text>
+    <text x="30" y="192" font-family="sans-serif" font-size="10" fill="#cbd5e1">• Cisco CDP</text>
+    <text x="30" y="210" font-family="sans-serif" font-size="10" fill="#cbd5e1">• DHCP Server</text>
+    <text x="30" y="228" font-family="sans-serif" font-size="10" fill="#cbd5e1">• Alimentation PoE 802.3</text>
+  </g>
+
+  <!-- RJ45 Cable Arrow -->
+  <path d="M 210 240 L 290 240" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <rect x="218" y="212" width="64" height="22" rx="4" fill="#0284c7"/>
+  <text x="250" y="227" font-family="sans-serif" font-weight="700" font-size="10" fill="#fff" text-anchor="middle">RJ45 eth0</text>
+
+  <!-- 2. Raspberry Pi 3B Main Box -->
+  <g transform="translate(300, 90)" filter="url(#card_shadow)">
+    <rect x="0" y="0" width="340" height="340" rx="16" fill="url(#box_pi)" stroke="#ec4899" stroke-width="2"/>
+    <text x="170" y="28" font-family="sans-serif" font-weight="800" font-size="16" fill="#f472b6" text-anchor="middle">🍓 Raspberry Pi 3 Model B</text>
+    <text x="170" y="44" font-family="sans-serif" font-size="10" fill="#94a3b8" text-anchor="middle">Raspberry Pi OS / Debian 13 (Trixie)</text>
+    <line x1="16" y1="54" x2="324" y2="54" stroke="#334155"/>
+
+    <!-- eth0 Layer -->
+    <rect x="16" y="64" width="308" height="66" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="28" y="82" font-family="sans-serif" font-weight="700" font-size="11" fill="#38bdf8">1. Interface Filaire (eth0 - LAN9514)</text>
+    <text x="28" y="98" font-family="sans-serif" font-size="9" fill="#94a3b8">• Détection lien &amp; Vitesse (100 Mbps FD) via ethtool</text>
+    <text x="28" y="112" font-family="sans-serif" font-size="9" fill="#94a3b8">• Écoute passive lldpd (LLDP/CDP) + Client DHCP</text>
+    <text x="28" y="124" font-family="sans-serif" font-size="9" fill="#94a3b8">• Analyse intégrité câble (Compteurs CRC &amp; trames)</text>
+
+    <!-- Python Engine -->
+    <rect x="16" y="138" width="308" height="88" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="28" y="156" font-family="sans-serif" font-weight="700" font-size="11" fill="#f8fafc">2. Moteur PiSprinter (Python &amp; Flask)</text>
+    <text x="28" y="172" font-family="sans-serif" font-size="9" fill="#cbd5e1">• network_detector.py : Parseur JSON lldpcli details</text>
+    <text x="28" y="186" font-family="sans-serif" font-size="9" fill="#cbd5e1">• Extrait : Nom switch, Port, VLAN Data, Voice &amp; PoE</text>
+    <text x="28" y="200" font-family="sans-serif" font-size="9" fill="#cbd5e1">• API REST : /api/status &amp; /api/shutdown</text>
+    <text x="28" y="214" font-family="sans-serif" font-size="9" fill="#cbd5e1">• Redirection Portail Captif (iOS, Android, Windows)</text>
+
+    <!-- Wi-Fi AP Layer -->
+    <rect x="16" y="234" width="308" height="88" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1"/>
+    <text x="28" y="252" font-family="sans-serif" font-weight="700" font-size="11" fill="#4ade80">3. Hotspot Wi-Fi Autonome (wlan0)</text>
+    <text x="28" y="268" font-family="sans-serif" font-size="9" fill="#94a3b8">• hostapd : Point d'accès SSID "PiSprinter" (WPA2)</text>
+    <text x="28" y="282" font-family="sans-serif" font-size="9" fill="#94a3b8">• IP Statique wlan0 : 192.168.4.1 (pisprinter-wifi.service)</text>
+    <text x="28" y="296" font-family="sans-serif" font-size="9" fill="#94a3b8">• dnsmasq : Serveur DHCP clients (192.168.4.10-50)</text>
+    <text x="28" y="310" font-family="sans-serif" font-size="9" fill="#94a3b8">• DNS Wildcard : address=/#/192.168.4.1 (Portail Captif)</text>
+  </g>
+
+  <!-- Wi-Fi Waves -->
+  <path d="M 650 240 L 730 240" stroke="#22c55e" stroke-width="4" stroke-dasharray="6,4" marker-end="url(#arrow-green)"/>
+  <rect x="656" y="212" width="68" height="22" rx="4" fill="#15803d"/>
+  <text x="690" y="227" font-family="sans-serif" font-weight="700" font-size="10" fill="#fff" text-anchor="middle">Wi-Fi 2.4G</text>
+
+  <!-- 3. Smartphone Box -->
+  <g transform="translate(740, 110)" filter="url(#card_shadow)">
+    <rect x="0" y="0" width="150" height="260" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+    <text x="75" y="30" font-family="sans-serif" font-weight="700" font-size="14" fill="#4ade80" text-anchor="middle">📱 Smartphone</text>
+    <text x="75" y="48" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">(iOS / Android)</text>
+    <line x1="14" y1="58" x2="136" y2="58" stroke="#334155"/>
+
+    <rect x="14" y="68" width="122" height="42" rx="6" fill="#0f172a"/>
+    <text x="75" y="86" font-family="sans-serif" font-weight="600" font-size="10" fill="#f8fafc" text-anchor="middle">Connexion Wi-Fi</text>
+    <text x="75" y="100" font-family="sans-serif" font-size="9" fill="#22c55e" text-anchor="middle">PiSprinter (OK)</text>
+
+    <rect x="14" y="118" width="122" height="66" rx="6" fill="#0f172a"/>
+    <text x="75" y="136" font-family="sans-serif" font-weight="600" font-size="10" fill="#f8fafc" text-anchor="middle">Portail Captif</text>
+    <text x="75" y="150" font-family="sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">Ouverture auto ou</text>
+    <text x="75" y="164" font-family="sans-serif" font-weight="700" font-size="9" fill="#38bdf8" text-anchor="middle">http://192.168.4.1</text>
+    <text x="75" y="176" font-family="sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">Toutes les 3s</text>
+
+    <rect x="14" y="192" width="122" height="56" rx="6" fill="#0f172a"/>
+    <text x="75" y="210" font-family="sans-serif" font-weight="600" font-size="9" fill="#cbd5e1" text-anchor="middle">Bouton Arrêt</text>
+    <text x="75" y="226" font-family="sans-serif" font-size="8" fill="#ef4444" text-anchor="middle">Éteint le Pi</text>
+    <text x="75" y="238" font-family="sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">proprement</text>
+  </g>
+
+  <!-- Power Supply Note Bottom -->
+  <g transform="translate(300, 436)">
+    <rect x="0" y="0" width="340" height="34" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1"/>
+    <text x="170" y="22" font-family="sans-serif" font-weight="600" font-size="11" fill="#facc15" text-anchor="middle">⚡ Alimentation : Powerbank 5V / 2.5A ou Splitter PoE micro-USB</text>
+  </g>
+</svg>

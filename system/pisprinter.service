@@ -1,0 +1,16 @@
+[Unit]
+Description=PiSprinter Web Application & Network Diagnostic
+After=network.target lldpd.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/pisprinter/backend
+ExecStart=/usr/bin/python3 /opt/pisprinter/backend/app.py
+Restart=always
+RestartSec=3
+Environment=PORT=80
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

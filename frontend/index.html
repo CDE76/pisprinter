@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PiSprinter - Testeur Réseau</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-group">
+                <span class="logo-icon">⚡</span>
+                <div>
+                    <h1 class="logo-title">PiSprinter</h1>
+                    <span class="subtitle">Clone LinkSprinter - RPi 3B</span>
+                </div>
+            </div>
+            <div class="header-status">
+                <span id="global-badge" class="badge badge-waiting">En attente</span>
+            </div>
+        </header>
+
+        <!-- LinkSprinter 5-Step Status Bar -->
+        <div class="status-chain">
+            <div class="chain-step" id="step-cable">
+                <div class="step-icon">🔌</div>
+                <div class="step-label">Câble</div>
+                <div class="step-dot dot-gray"></div>
+            </div>
+            <div class="chain-step" id="step-switch">
+                <div class="step-icon">🏢</div>
+                <div class="step-label">Switch</div>
+                <div class="step-dot dot-gray"></div>
+            </div>
+            <div class="chain-step" id="step-vlan">
+                <div class="step-icon">🏷️</div>
+                <div class="step-label">VLAN</div>
+                <div class="step-dot dot-gray"></div>
+            </div>
+            <div class="chain-step" id="step-dhcp">
+                <div class="step-icon">💻</div>
+                <div class="step-label">DHCP</div>
+                <div class="step-dot dot-gray"></div>
+            </div>
+            <div class="chain-step" id="step-gateway">
+                <div class="step-icon">🌐</div>
+                <div class="step-label">Passerelle</div>
+                <div class="step-dot dot-gray"></div>
+            </div>
+        </div>
+
+        <!-- Main Switch Card (LLDP / CDP Info) -->
+        <div class="card switch-card">
+            <div class="card-header">
+                <h2>📡 Informations Switch (LLDP / CDP)</h2>
+                <span id="discovery-protocol" class="proto-tag">LLDP</span>
+            </div>
+            
+            <div id="switch-placeholder" class="placeholder">
+                <div class="spinner"></div>
+                <p>Écoute des paquets LLDP/CDP en cours...</p>
+                <small>(Les switches émettent toutes les 30 à 60 secondes)</small>
+            </div>
+
+            <div id="switch-details" class="details-grid hidden">
+                <div class="data-item full-width highlight-item">
+                    <span class="label">Nom d'hôte du Switch</span>
+                    <span class="value main-val" id="val-switch-name">-</span>
+                </div>
+
+                <div class="data-item">
+                    <span class="label">Adresse IP Switch</span>
+                    <span class="value" id="val-switch-ip">-</span>
+                </div>
+
+                <div class="data-item">
+                    <span class="label">Numéro de Port</span>
+                    <span class="value accent-val" id="val-port-id">-</span>
+                </div>
+
+                <div class="data-item vlan-box">
+                    <span class="label">VLAN Data</span>
+                    <span class="value vlan-badge vlan-data" id="val-vlan-data">-</span>
+                </div>
+
+                <div class="data-item vlan-box">
+                    <span class="label">VLAN Vocal (Voice)</span>
+                    <span class="value vlan-badge vlan-voice" id="val-vlan-voice">-</span>
+                </div>
+
+                <div class="data-item full-width" id="box-vlans-tagged">
+                    <span class="label">VLAN(s) Taggué(s) Détecté(s) [Trunk / 802.1Q]</span>
+                    <div id="val-vlans-tagged" class="tagged-vlans-container">
+                        <span class="text-small" style="color: var(--text-secondary);">Aucun (Port en mode Access non taggué)</span>
+                    </div>
+                </div>
+
+                <div class="data-item full-width" id="box-port-descr">
+                    <span class="label">Description du Port</span>
+                    <span class="value" id="val-port-descr">-</span>
+                </div>
+
+                <div class="data-item full-width" id="box-switch-descr">
+                    <span class="label">Modèle / Système</span>
+                    <span class="value text-small" id="val-switch-descr">-</span>
+                </div>
+
+                <div class="data-item full-width hidden" id="box-poe">
+                    <span class="label">Alimentation PoE Switch</span>
+                    <span class="value" id="val-poe" style="color: var(--accent-green);">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cable Health & Test Card -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🧪 Test & Santé du Câble</h2>
+                <span id="badge-cable-health" class="proto-tag" style="background: var(--accent-green);">SAIN</span>
+            </div>
+            <div class="details-grid">
+                <div class="data-item full-width">
+                    <span class="label">Diagnostic Électrique</span>
+                    <span class="value" id="val-cable-status">Vérification en cours...</span>
+                </div>
+                <div class="data-item">
+                    <span class="label">Erreurs CRC</span>
+                    <span class="value" id="val-crc-errors">0</span>
+                </div>
+                <div class="data-item">
+                    <span class="label">Erreurs de Trame</span>
+                    <span class="value" id="val-frame-errors">0</span>
+                </div>
+                <div class="data-item full-width">
+                    <span class="label">Longueur du câble (TDR)</span>
+                    <span class="value text-small" id="val-cable-length" style="color: var(--accent-amber);">Non supporté matériellement (PHY SMSC LAN9514)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comprehensive DHCP Card -->
+        <div class="card">
+            <div class="card-header">
+                <h2>💻 Configuration &amp; Diagnostic DHCP</h2>
+                <span id="badge-dhcp-state" class="proto-tag" style="background: var(--accent-green);">BAIL OBTENU</span>
+            </div>
+            
+            <div id="dhcp-placeholder" class="placeholder hidden">
+                <div class="spinner"></div>
+                <p>Négociation DHCP en cours...</p>
+            </div>
+
+            <div id="dhcp-details" class="details-grid">
+                <div class="data-item full-width highlight-item">
+                    <span class="label">Adresse IP Attribuée</span>
+                    <span class="value main-val" id="val-dhcp-ip">-</span>
+                </div>
+
+                <div class="data-item">
+                    <span class="label">Masque de Sous-Réseau</span>
+                    <span class="value" id="val-dhcp-mask">-</span>
+                </div>
+
+                <div class="data-item">
+                    <span class="label">Serveur DHCP (ID)</span>
+                    <span class="value accent-val" id="val-dhcp-server">-</span>
+                </div>
+
+                <div class="data-item">
+                    <span class="label">Durée du Bail (Lease)</span>
+                    <span class="value" id="val-dhcp-lease">-</span>
+                </div>
+
+                <div class="data-item">
+                    <span class="label">Passerelle par Défaut</span>
+                    <span class="value" id="val-dhcp-gateway">-</span>
+                </div>
+
+                <div class="data-item full-width">
+                    <span class="label">Serveurs DNS</span>
+                    <span class="value" id="val-dhcp-dns">-</span>
+                </div>
+
+                <div class="data-item full-width" id="box-dhcp-domain">
+                    <span class="label">Nom de Domaine / Suffixe DNS</span>
+                    <span class="value text-small" id="val-dhcp-domain">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Physical Link Card -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🔌 Interface Physique (eth0)</h2>
+            </div>
+            <div class="details-grid">
+                <div class="data-item">
+                    <span class="label">Liaison Physique</span>
+                    <span class="value" id="val-link-state">Déconnecté</span>
+                </div>
+                <div class="data-item">
+                    <span class="label">Vitesse &amp; Duplex</span>
+                    <span class="value" id="val-link-speed">-</span>
+                </div>
+                <div class="data-item full-width">
+                    <span class="label">Adresse MAC Matérielle</span>
+                    <span class="value" id="val-link-mac" style="font-family: monospace; font-size: 13px;">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer / Controls -->
+        <footer class="app-footer">
+            <div class="footer-timer">
+                Dernière màj : <span id="last-update">--:--:--</span>
+            </div>
+            <div class="footer-buttons">
+                <button id="btn-refresh" class="btn-primary" title="Actualiser les informations">Rafraîchir</button>
+                <button id="btn-shutdown" class="btn-danger" title="Arrêter proprement le Raspberry Pi">⏻ Éteindre</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Shutdown Confirmation Modal -->
+    <div id="shutdown-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-icon">⚠️</div>
+            <h3>Éteindre le Raspberry Pi ?</h3>
+            <p>Le système va fermer les fichiers et s'éteindre proprement.</p>
+            <div class="modal-actions">
+                <button id="btn-cancel-shutdown" class="btn-secondary">Annuler</button>
+                <button id="btn-confirm-shutdown" class="btn-danger-confirm">Oui, éteindre</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shutdown Splash Screen -->
+    <div id="shutdown-screen" class="shutdown-screen hidden">
+        <div class="spinner"></div>
+        <h2>Arrêt du Raspberry Pi en cours...</h2>
+        <p>Les services et disques se ferment en toute sécurité.</p>
+        <div class="shutdown-tip">
+            💡 <strong>Vous pouvez débrancher l'alimentation électrique</strong> dès que la LED verte cesse de clignoter (environ 10 secondes).
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

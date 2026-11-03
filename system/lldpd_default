@@ -1,0 +1,2 @@
+# Configuration pour activer CDP (Cisco), EDP, FDP et SONMP en plus de LLDP
+DAEMON_ARGS="-c -e -f -s"

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 180" width="880" height="180">
+  <defs>
+    <linearGradient id="seq_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#seq_bg)" rx="16"/>
+
+  <text x="440" y="26" font-family="-apple-system, system-ui, sans-serif" font-weight="700" font-size="14" fill="#f8fafc" text-anchor="middle">Séquence de Diagnostic Automatique LinkSprinter (5 Étapes)</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(30, 48)">
+    <rect x="0" y="0" width="140" height="105" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <circle cx="70" cy="24" r="16" fill="#22c55e" fill-opacity="0.2"/>
+    <text x="70" y="30" font-size="16" text-anchor="middle">🔌</text>
+    <text x="70" y="56" font-family="sans-serif" font-weight="700" font-size="12" fill="#22c55e" text-anchor="middle">1. CÂBLE / LIEN</text>
+    <text x="70" y="74" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Liaison 10/100M</text>
+    <text x="70" y="88" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Full/Half-Duplex</text>
+    <text x="70" y="100" font-family="sans-serif" font-size="8" fill="#38bdf8" text-anchor="middle">Erreurs CRC = 0</text>
+  </g>
+
+  <text x="180" y="105" font-family="sans-serif" font-weight="700" font-size="18" fill="#64748b">→</text>
+
+  <!-- Step 2 -->
+  <g transform="translate(200, 48)">
+    <rect x="0" y="0" width="140" height="105" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <circle cx="70" cy="24" r="16" fill="#22c55e" fill-opacity="0.2"/>
+    <text x="70" y="30" font-size="16" text-anchor="middle">🏢</text>
+    <text x="70" y="56" font-family="sans-serif" font-weight="700" font-size="12" fill="#22c55e" text-anchor="middle">2. SWITCH &amp; PORT</text>
+    <text x="70" y="74" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">LLDP / Cisco CDP</text>
+    <text x="70" y="88" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Nom d'hôte Switch</text>
+    <text x="70" y="100" font-family="sans-serif" font-size="8" fill="#38bdf8" text-anchor="middle">Port (ex: Gi1/0/9)</text>
+  </g>
+
+  <text x="350" y="105" font-family="sans-serif" font-weight="700" font-size="18" fill="#64748b">→</text>
+
+  <!-- Step 3 -->
+  <g transform="translate(370, 48)">
+    <rect x="0" y="0" width="140" height="105" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <circle cx="70" cy="24" r="16" fill="#22c55e" fill-opacity="0.2"/>
+    <text x="70" y="30" font-size="16" text-anchor="middle">🏷️</text>
+    <text x="70" y="56" font-family="sans-serif" font-weight="700" font-size="12" fill="#22c55e" text-anchor="middle">3. VLANS &amp; POE</text>
+    <text x="70" y="74" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">VLAN Data (PVID)</text>
+    <text x="70" y="88" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">VLAN Voix (ToIP/MED)</text>
+    <text x="70" y="100" font-family="sans-serif" font-size="8" fill="#38bdf8" text-anchor="middle">PoE PSE Détecté</text>
+  </g>
+
+  <text x="520" y="105" font-family="sans-serif" font-weight="700" font-size="18" fill="#64748b">→</text>
+
+  <!-- Step 4 -->
+  <g transform="translate(540, 48)">
+    <rect x="0" y="0" width="140" height="105" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <circle cx="70" cy="24" r="16" fill="#22c55e" fill-opacity="0.2"/>
+    <text x="70" y="30" font-size="16" text-anchor="middle">💻</text>
+    <text x="70" y="56" font-family="sans-serif" font-weight="700" font-size="12" fill="#22c55e" text-anchor="middle">4. DHCP / IP</text>
+    <text x="70" y="74" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Bail DHCP obtenu</text>
+    <text x="70" y="88" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Adresse IP Locale</text>
+    <text x="70" y="100" font-family="sans-serif" font-size="8" fill="#38bdf8" text-anchor="middle">Masque &amp; DNS</text>
+  </g>
+
+  <text x="690" y="105" font-family="sans-serif" font-weight="700" font-size="18" fill="#64748b">→</text>
+
+  <!-- Step 5 -->
+  <g transform="translate(710, 48)">
+    <rect x="0" y="0" width="140" height="105" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <circle cx="70" cy="24" r="16" fill="#22c55e" fill-opacity="0.2"/>
+    <text x="70" y="30" font-size="16" text-anchor="middle">🌐</text>
+    <text x="70" y="56" font-family="sans-serif" font-weight="700" font-size="12" fill="#22c55e" text-anchor="middle">5. PASSERELLE</text>
+    <text x="70" y="74" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Test Ping Passerelle</text>
+    <text x="70" y="88" font-family="sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Test Ping Internet</text>
+    <text x="70" y="100" font-family="sans-serif" font-size="8" fill="#38bdf8" text-anchor="middle">Route validée</text>
+  </g>
+</svg>

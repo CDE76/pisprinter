@@ -1,0 +1,22 @@
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+
+# Environment / keys
+.env
+*.pem
+*.key
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Runtime data & test logs
+data/records.json
+*.csv
+*.log
